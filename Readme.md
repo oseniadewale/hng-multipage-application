@@ -1,11 +1,13 @@
-# Accessible Profile Card
+# Accessible multipage Card
 
 A small, accessible, responsive multipage built using plain HTML, CSS, and vanilla JavaScript.
 It has an about page that contains information about me and also a contact page that accepts input from a user.
 
-# Live Demo
+# Live Demonstration:
 
-https://github.com/oseniadewale/hng-multipage-application
+
+https://oseniadewale.github.io/hng-multipage-application/index.html
+
 
 # Technologies
 
