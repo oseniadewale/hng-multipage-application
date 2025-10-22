@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me</title>
+
+    <style>
+      body {
+        background-color: rgb(123, 125, 190);
+        margin: 5px;
+        padding: 5px;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      h1,
+      h2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      a.btn {
+        display: inline-block;
+        text-align: center;
+        background-color: white;
+        color: blue;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 20px auto; 
+       
+      }
+
+        a.btn:hover {
+            background-color: blue;
+            color: green;
+        }
+    </style>
+  </head>
+  <body>
+    <main data-testid="test-about-page">
+      <h1>A full stack developer's portfolio</h1>
+
+      <section data-testid="test-about-bio">
+        <h2>My Bio</h2>
+        <p>
+          I am a a fullstack web developer with bias for php. I have over 2
+          years experience programming with Php
+        </p>
+      </section>
+
+      <section data-testid="test-about-goals">
+        <h2>Goals in this Program</h2>
+        <p>
+          I want to gain insight into how developers work in a real-world
+          environment through the hng internship program. It will also enable me
+          to collaborate with fellow developers and mentors especially in this
+          era of Artificial intelligence
+        </p>
+      </section>
+
+      <section data-testid="test-about-confidence">
+        <h2>Areas of Low Confidence</h2>
+        <ul>
+          <li>Delegation of task to others</li>
+          <li>
+            Public speaking used to be an area I was less confident in, but i
+            have been taking small opportunities to present in meetings and it
+            is improving steadily
+          </li>
+        </ul>
+      </section>
+
+      <section data-testid="test-about-future-note">
+        <h2>Note to Future Self</h2>
+        <p>
+          Dont be discouraged by the initial setbacks but rather forge ahead;
+          Rome was not build in one day
+        </p>
+      </section>
+
+      <section data-testid="test-about-extra">
+        <h2>Extra Thoughts</h2>
+        <p>
+          I am confident that i will scale through the obstacles present and be
+          a shinning light/model to upcoming developers
+        </p>
+      </section>
+      <a href="index.html" class="btn">Go back to index</a>
+    </main>
+  </body>
+</html>

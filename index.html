@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+      .mylink a{
+        display:flex;
+
+       
+        align-items:center;
+        text-decoration: none;
+        list-style: none;
+        justify-content:space-evenly;
+        color:blue
+      }
+
+      article{
+        background-color: rgb(123, 125, 190);
+      }
+
+      figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  text-align: center;
+}
+@media(min-width:768px){
+nav ul {
+  display: flex;
+  justify-content: center;  
+  gap: 20px;              
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+
+
+
+nav a {
+  text-decoration: none;
+  color: rgb(46, 46, 141);
+  font-weight: 600;
+}
+
+}
+
+@media(max-width:768px){
+nav ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items:center;  
+  gap: 20px;               
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+    text-decoration: none;
+}
+
+
+
+
+
+
+}
+         img {
+          margin-top: 5px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid black;
+        display: flex;
+        justify-content: center;
+      }
+
+      .info-sections {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 200px; 
+  padding: 20px;
+  border: 0.15em solid #ccc; 
+  border-radius: 0.5em;
+  padding: 1em;
+  margin: 30px;
+  margin-bottom:100px;
+}
+
+
+.info-sections section {
+  border: 0.15em solid #ccc; 
+  border-radius: 0.5em;
+  padding: 1em;
+}
+
+
+
+@media (max-width: 768px) {
+  .info-sections {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; 
+  }
+}
+
+
+
+    </style>
+</head>
+<article data-testid="test-profile-card" aria-label="User profile card">
+      <div class="info">
+        <div >
+          <figure>
+            <img
+              src="images/myimage.jpg"
+              alt="Profile photo of Adewale Oseni"
+              data-testid="test-user-avatar"
+            />
+            <h2 data-testid="test-user-name" style="display:flex; justify-content:center">
+              Oseni, Adewale Oluwafemi
+            </h2>
+          </figure>
+        </div>
+        <div data-testid="mylink-pages" class="mylink">
+  
+    <a href="index.html" data-testid="mylink-pages-home">Home</a>
+    <a href="about.html" data-testid="mylink-pages-about_me">About Me</a>
+    <a href="contact.html" data-testid="mylink-pages-contact_us">Contact Us</a>
+  
+</div>
+
+        <nav
+          data-testid="test-user-social-links"
+          aria-label="Social media links"
+        >
+          <ul>
+            <li>
+              <a
+                href="https://x.com/oseniade"
+                target="_blank"
+                data-testid="test-user-social-x"
+                >X</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/oseniadewale"
+                target="_blank"
+                data-testid="test-user-social-github"
+                >GitHub</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://linkedin.com/oseniadewale"
+                target="_blank"
+                data-testid="test-user-social-linkedin"
+                >LinkedIn</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <p data-testid="test-user-bio" >
+          <i
+          style="display:flex; align-items:center; justify-content:center;padding:3px"
+            >I am a Full-stack php web developer of over 2 years experience that
+            is passionate about building efficient fullstack web application
+            systems that aligns with best global practices</i
+          >
+        </p>
+        <hr />
+        <div style="margin-right: 3px; display:flex; justify-content:center">
+        <span  >Time in milliseconds:</span
+        ><span style="color: blue"
+          ><time data-testid="test-user-time"></time
+        ></span>
+        </div>
+
+      </div>
+      <br>
+<div class="info-sections">
+  <section data-testid="test-user-hobbies" aria-label="User hobbies">
+    <div class="myhobbies">
+      <h4>My Hobbies:</h4>
+      <ul>
+        <li>Coding</li>
+        <li>Reading</li>
+        <li>Travelling</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-testid="test-user-dislikes" aria-label="User dislikes">
+    <div class="mydislikes">
+      <h4>My Dislikes:</h4>
+      <ul>
+        <li>Dishonesty</li>
+        <li>Lies</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+    </article>
+
+    
+
+    <script>
+      const timeElement = document.querySelector(
+        '[data-testid="test-user-time"]'
+      );
+      function updateTime() {
+        timeElement.textContent = Date.now();
+      }
+      updateTime();
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>

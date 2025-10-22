@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: rgb(123, 125, 190);
+        display: flex;
+        justify-content: center;
+        margin: 5px;
+        padding: 5px;
+      }
+      input {
+        width: 80%;
+        max-width: 400px;
+      }
+      button{
+        background-color: rgb(71, 71, 248);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Contact Us</h1>
+
+      <form method="get" id="contactForm" novalidate>
+        <label for="name"><b>Full Name:</b></label>
+        <input id="name" type="text" data-testid="test-contact-name" required
+        placeholder="enter your fullname" />
+        <p
+          id="error-name"
+          data-testid="test-contact-error-name"
+          aria-live="assertive"
+        ></p>
+
+        <label for="email"><b>Email:</b></label>
+        <input
+        placeholder="enter a valid email here"
+          id="email"
+          type="email"
+          data-testid="test-contact-email"
+          required
+        />
+        <p
+          id="error-email"
+          data-testid="test-contact-error-email"
+          aria-live="assertive"
+        ></p>
+
+        <label for="subject"><b>Subject:</b></label>
+        <input
+        placeholder="enter your message subject"
+          id="subject"
+          type="text"
+          data-testid="test-contact-subject"
+          required
+        />
+        <p
+          id="error-subject"
+          data-testid="test-contact-error-subject"
+          aria-live="assertive"
+        ></p>
+
+        <label for="message"><b>Message:</b></label>
+        <textarea
+          id="message"
+          data-testid="test-contact-message" placeholder="Message must be at least 10 characters"
+          required
+        ></textarea>
+        <p
+          id="error-message"
+          data-testid="test-contact-error-message"
+          aria-live="assertive"
+        ></p>
+
+        <button type="submit" data-testid="test-contact-submit">Submit</button>
+
+        <p
+          id="success"
+          data-testid="test-contact-success"
+          aria-live="polite"
+          hidden
+        >
+          Congratulations! Your message was sent successfully.
+        </p>
+      </form>
+      <a href="index.html">Go back to main page here</a>
+    </main>
+
+    <script>
+      const form = document.getElementById("contactForm");
+      const success = document.getElementById("success");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const subject = document.getElementById("subject");
+        const message = document.getElementById("message");
+
+        let valid = true;
+
+        // This will clear old errors
+        document
+          .querySelectorAll('[id^="error-"]')
+          .forEach((p) => (p.textContent = ""));
+
+        //validating Name input
+        if (name.value.trim() === "") {
+          document.getElementById("error-name").textContent =
+            "Full name is required.";
+          valid = false;
+        }
+
+        // Email validation
+        const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!emailPattern.test(email.value)) {
+          document.getElementById("error-email").textContent =
+            "Enter a valid email.";
+          valid = false;
+        }
+
+        // Subject validation
+        if (subject.value.trim() === "") {
+          document.getElementById("error-subject").textContent =
+            "Subject is required.";
+          valid = false;
+        }
+
+        // Message validation
+        if (message.value.trim().length < 10) {
+          document.getElementById("error-message").textContent =
+            "Message must be at least 10 characters.";
+          valid = false;
+        }
+
+        if (valid) {
+          success.hidden = false;
+          form.reset();
+        } else {
+          success.hidden = true;
+        }
+      });
+    </script>
+  </body>
+</html>
